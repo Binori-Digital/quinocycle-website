@@ -1,4 +1,5 @@
 ---
+import { jsonLd } from '../../lib/jsonld';
 import Layout from '../../layouts/Layout.astro';
 
 const post = {
@@ -58,9 +59,9 @@ const localBusinessSchema = {
 ---
 
 <Layout title={post.title} description={post.description}>
-  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
-  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
-  <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
+  <script type="application/ld+json" set:html={jsonLd(articleSchema)} />
+  <script type="application/ld+json" set:html={jsonLd(faqSchema)} />
+  <script type="application/ld+json" set:html={jsonLd(localBusinessSchema)} />
 
   <article class="max-w-4xl mx-auto px-6 md:px-8 pt-16 pb-24">
     <h1 class="font-headline text-3xl md:text-4xl font-extrabold tracking-tighter text-on-surface mb-4">
@@ -319,7 +320,7 @@ const localBusinessSchema = {
       <p class="font-body text-lg text-secondary leading-relaxed mb-4">
         <strong>Siap untuk memulai perjalanan anda sebagai pembekal semula kotak kardus?</strong> Hubungi Quinocycle hari ini untuk bercerita tentang rancangan bisnes anda dan mari kita bekerja sama untuk kesuksesan bersama.
       </p>
-      <a href={WA_LINK} target="_blank" class="inline-flex items-center gap-2 bg-primary text-on-primary font-label font-bold text-sm uppercase tracking-widest px-6 py-3 rounded-full hover:bg-primary/90 transition-colors">
+      <a href={WA_LINK} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-primary text-on-primary font-label font-bold text-sm uppercase tracking-widest px-6 py-3 rounded-full hover:bg-primary/90 transition-colors">
         Hubungi Quinocycle Sekarang
       </a>
     </div>

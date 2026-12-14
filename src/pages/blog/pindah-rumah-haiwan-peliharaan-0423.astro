@@ -1,8 +1,9 @@
 ---
+import { jsonLd } from '../../lib/jsonld';
 import Layout from '../../layouts/Layout.astro';
 const post = { title: 'Tips Pindah Rumah dengan Haiwan Peliharaan: Pembungkusan Selamat untuk Kucing, Anjing & Sangkar', description: 'Panduan pindah rumah yang mesra haiwan peliharaan. Kotak, bubble wrap, dan pembungkusan selamat untuk kucing, anjing, burung di Balakong & Lembah Klang.', date: '2026-04-23', readTime: '7 min', category: 'Tips Pindah Rumah', author: 'Quinocycle Team', slug: 'pindah-rumah-haiwan-peliharaan-0423' };
 const WA_LINK = 'https://wa.me/60168916381?text=Hi%20Quinocycle!%20Saya%20nak%20pindah%20rumah%20dengan%20haiwan%20peliharaan%20-%20nak%20pakej%20pembungkusan.';
-const articleSchema = { "@context":"https://schema.org","@type":"Article","headline":post.title,"description":post.description,"datePublished":post.date,"author":{"@type":"Organization","name":"Quinocycle Sdn. Bhd."},"publisher":{"@type":"Organization","name":"Quinocycle Sdn. Bhd.","logo":{"@type":"ImageObject","url":"https://quinocycle.com.my/logo.png"}},"inLanguage":"ms-MY" };
+const articleSchema = { "@context":"https://schema.org","@type":"Article","headline":post.title,"description":post.description,"datePublished":post.date,"author":{"@type":"Organization","name":"Quinocycle Sdn. Bhd."},"publisher":{"@type":"Organization","name":"Quinocycle Sdn. Bhd.","logo":{"@type":"ImageObject","url":"https://www.quinocycle.com.my/logo.png"}},"inLanguage":"ms-MY" };
 const faqSchema = { "@context":"https://schema.org","@type":"FAQPage","mainEntity":[
   {"@type":"Question","name":"Bolehkah haiwan peliharaan dimasukkan dalam kotak kardus semasa pindah rumah?","acceptedAnswer":{"@type":"Answer","text":"Tidak digalakkan. Haiwan peliharaan perlu dalam carrier bertebukan pengudaraan. Kotak kardus digunakan untuk barang mereka — mangkuk, mainan, litter box, makanan — bukan haiwan itu sendiri."}},
   {"@type":"Question","name":"Apa saiz kotak sesuai untuk aquarium ikan?","acceptedAnswer":{"@type":"Answer","text":"Aquarium saiz kecil (30-60cm) boleh diangkut dalam kotak double-wall bersaiz 5cm lebih besar setiap sisi, diisi bubble wrap penuh. Air perlu dikurangkan ke paras 1/3 dan ikan dipindah ke beg plastik bertebukan udara."}},
@@ -10,12 +11,12 @@ const faqSchema = { "@context":"https://schema.org","@type":"FAQPage","mainEntit
   {"@type":"Question","name":"Apa perlu buat dengan akuarium atau sangkar besar?","acceptedAnswer":{"@type":"Answer","text":"Kosongkan sepenuhnya, bersihkan, bungkus dengan bubble wrap, kemudian masukkan dalam kotak double-wall. Sangkar burung besar — tanggalkan bahagian yang boleh lipat. Aksesori dalam kotak berasingan dan tandakan."}},
   {"@type":"Question","name":"Adakah Quinocycle ada pakej pindah rumah untuk pemilik haiwan?","acceptedAnswer":{"@type":"Answer","text":"Ya. Kami sediakan pakej khas termasuk kotak pelbagai saiz, bubble wrap halus untuk akuarium, kertas kraft untuk tapak carrier, dan label 'HAIWAN PELIHARAAN' supaya mover berhati-hati."}}
 ] };
-const localBusinessSchema = { "@context":"https://schema.org","@type":"Store","name":"Quinocycle Sdn. Bhd.","image":"https://quinocycle.com.my/logo.png","telephone":"+60168916381","email":"sales@quinocycle.com.my","address":{"@type":"PostalAddress","streetAddress":"No.13, Jalan Taming P/1, Taming Jaya","addressLocality":"Balakong","addressRegion":"Selangor","postalCode":"43300","addressCountry":"MY"},"geo":{"@type":"GeoCoordinates","latitude":3.0579,"longitude":101.7468},"url":"https://quinocycle.com.my","priceRange":"$$" };
+const localBusinessSchema = { "@context":"https://schema.org","@type":"Store","name":"Quinocycle Sdn. Bhd.","image":"https://www.quinocycle.com.my/logo.png","telephone":"+60168916381","email":"sales@quinocycle.com.my","address":{"@type":"PostalAddress","streetAddress":"No.13, Jalan Taming P/1, Taming Jaya","addressLocality":"Balakong","addressRegion":"Selangor","postalCode":"43300","addressCountry":"MY"},"geo":{"@type":"GeoCoordinates","latitude":3.0579,"longitude":101.7468},"url":"https://www.quinocycle.com.my","priceRange":"$$" };
 ---
 <Layout title={post.title} description={post.description}>
-  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
-  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
-  <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
+  <script type="application/ld+json" set:html={jsonLd(articleSchema)} />
+  <script type="application/ld+json" set:html={jsonLd(faqSchema)} />
+  <script type="application/ld+json" set:html={jsonLd(localBusinessSchema)} />
   <article class="max-w-4xl mx-auto px-6 md:px-8 pt-16 pb-24">
     <header class="mb-12">
       <div class="flex items-center gap-3 text-sm text-on-surface-variant mb-4">

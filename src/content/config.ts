@@ -7,19 +7,26 @@ import { defineCollection, z } from 'astro:content';
 // midnight MYT, so each post goes live automatically on its day.
 // To preview unpublished posts locally: PREVIEW_ALL=1 npm run build
 
+// Frontmatter text ends up in <meta> tags, JSON-LD and page markup. Posts go live
+// on a schedule, so reject angle brackets (no markup) and only allow hero images
+// that live under /images/ on this site — a bad value fails the build instead of
+// being published.
+const text = z.string().refine((s) => !/[<>]/.test(s), { message: 'must not contain < or >' });
+const localImage = z.string().regex(/^\/images\/[\w\-./]+$/, 'must be a path under /images/');
+
 const posts = defineCollection({
   type: 'content',
   schema: z.object({
-    title: z.string(),
-    description: z.string(),           // meta description + blog-index excerpt
-    category: z.string(),              // must match a category in blog/index.astro
-    img: z.string(),                   // hero image path under /images/
+    title: text,
+    description: text,                 // meta description + blog-index excerpt
+    category: text,                    // must match a category in blog/index.astro
+    img: localImage,                   // hero image path under /images/
     date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), // go-live date (MYT)
-    readTime: z.string(),              // e.g. "8 min"
+    readTime: text,                    // e.g. "8 min"
     lang: z.enum(['en', 'ms', 'zh', 'ko', 'ja']).default('en'),
-    keywords: z.array(z.string()).default([]),
-    directAnswer: z.string(),          // 40–60 word AEO answer, rendered at #direct-answer
-    faqs: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+    keywords: z.array(text).default([]),
+    directAnswer: text,                // 40–60 word AEO answer, rendered at #direct-answer
+    faqs: z.array(z.object({ q: text, a: text })).default([]),
   }),
 });
 

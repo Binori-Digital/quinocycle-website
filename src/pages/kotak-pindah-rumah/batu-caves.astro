@@ -1,4 +1,5 @@
 ---
+import { jsonLd } from '../../lib/jsonld';
 import Layout from '../../layouts/Layout.astro';
 
 const CITY = 'Batu Caves';
@@ -78,9 +79,9 @@ const breadcrumbSchema = {
   title={`Kotak Pindah Rumah ${CITY} — Jimat Sehingga 60%, dari RM1.10 | Quinocycle`}
   description={`Kotak pindah rumah di ${CITY}, Gombak & Selayang — kotak terpakai gred kilang dari RM1.10, sehingga 60% lebih jimat dari kedai. Hantar hari sama, percuma untuk order RM300+. WhatsApp 016-891 6381.`}
 >
-  <script type="application/ld+json" set:html={JSON.stringify(storeSchema)} />
-  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
-  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  <script type="application/ld+json" set:html={jsonLd(storeSchema)} />
+  <script type="application/ld+json" set:html={jsonLd(faqSchema)} />
+  <script type="application/ld+json" set:html={jsonLd(breadcrumbSchema)} />
 
   <!-- Hero -->
   <section class="pt-16 pb-12 px-6 md:px-8 max-w-7xl mx-auto">

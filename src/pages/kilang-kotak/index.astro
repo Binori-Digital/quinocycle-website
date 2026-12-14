@@ -1,4 +1,5 @@
 ---
+import { jsonLd } from '../../lib/jsonld';
 import Layout from '../../layouts/Layout.astro';
 
 const WA_NUMBER = '60168916381';
@@ -87,9 +88,9 @@ const breadcrumbSchema = {
   title="Kilang Kotak? Dapatkan Harga Kilang Tanpa MOQ Kilang — dari RM1.10 | Quinocycle Selangor"
   description="Cari kilang kotak murah di Selangor, KL, Cheras, Shah Alam atau Klang? Quinocycle jual kotak kardus pada harga kilang tanpa MOQ beribu unit — baru & terpakai dari RM1.10 sekotak, stok sedia di gudang Balakong. WhatsApp 016-891 6381."
 >
-  <script type="application/ld+json" set:html={JSON.stringify(storeSchema)} />
-  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
-  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  <script type="application/ld+json" set:html={jsonLd(storeSchema)} />
+  <script type="application/ld+json" set:html={jsonLd(faqSchema)} />
+  <script type="application/ld+json" set:html={jsonLd(breadcrumbSchema)} />
 
   <!-- Hero -->
   <section class="pt-16 pb-12 px-6 md:px-8 max-w-7xl mx-auto">
