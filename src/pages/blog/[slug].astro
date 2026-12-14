@@ -1,20 +1,20 @@
 ---
 import { jsonLd } from '../../lib/jsonld';
-import { getCollection } from 'astro:content';
-import { isLive } from '../../content/config';
+import { getCollection, render } from 'astro:content';
+import { isLive } from '../../content.config';
 import Layout from '../../layouts/Layout.astro';
 import { SHOP_URL } from '../../data/catalog';
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts', ({ data }) => isLive(data.date));
-  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
 }
 
 const { post } = Astro.props;
-const { Content } = await post.render();
+const { Content } = await render(post);
 const d = post.data;
 const isMS = d.lang === 'ms';
-const pageUrl = `https://www.quinocycle.com.my/blog/${post.slug}/`;
+const pageUrl = `https://www.quinocycle.com.my/blog/${post.id}/`;
 const dateFmt = new Date(d.date).toLocaleDateString(isMS ? 'ms-MY' : 'en-MY', { day: 'numeric', month: 'long', year: 'numeric' });
 const WA_LINK = `https://wa.me/60168916381?text=${encodeURIComponent(
   isMS ? 'Hi Quinocycle! Saya nak tanya tentang kotak & pembungkusan.' : 'Hi Quinocycle! I have a question about boxes & packaging.'

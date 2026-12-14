@@ -1,4 +1,6 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 
 // Scheduled blog posts (drip publishing).
 // Each markdown file in src/content/posts/ carries a `date` (YYYY-MM-DD, MYT).
@@ -15,7 +17,7 @@ const text = z.string().refine((s) => !/[<>]/.test(s), { message: 'must not cont
 const localImage = z.string().regex(/^\/images\/[\w\-./]+$/, 'must be a path under /images/');
 
 const posts = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/*.md', base: './src/content/posts' }),
   schema: z.object({
     title: text,
     description: text,                 // meta description + blog-index excerpt
