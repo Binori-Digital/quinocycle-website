@@ -1,0 +1,4 @@
+Contact: mailto:sales@quinocycle.com.my
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: en, ms
+Canonical: https://www.quinocycle.com.my/.well-known/security.txt

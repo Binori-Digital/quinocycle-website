@@ -97,7 +97,7 @@ const WA_LINK = 'https://wa.me/60168916381?text=Hi%20Quinocycle!%20I%20have%20an
         <h2 class="font-headline text-2xl font-bold text-on-surface mb-2">Send an Enquiry</h2>
         <p class="font-body text-sm text-secondary mb-8 leading-relaxed">Fill in the form and we'll get back to you on WhatsApp or email within 1 business day.</p>
 
-        <form class="flex flex-col gap-5" id="contactForm">
+        <form class="flex flex-col gap-5" id="contactForm" method="post" action="#">
           <div>
             <label class="font-label text-xs font-bold uppercase tracking-[0.15em] text-secondary block mb-2" for="name">Full Name</label>
             <input
@@ -192,6 +192,6 @@ const WA_LINK = 'https://wa.me/60168916381?text=Hi%20Quinocycle!%20I%20have%20an
     if (product) msg += `Interested in: ${product}\n`;
     msg += `\nMessage:\n${message}`;
 
-    window.open(`https://wa.me/60168916381?text=${encodeURIComponent(msg)}`, '_blank');
+    window.open(`https://wa.me/60168916381?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
   });
 </script>

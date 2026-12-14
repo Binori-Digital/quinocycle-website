@@ -49,6 +49,14 @@ import '../styles/global.css';
   <meta name="description" content={description} />
   <meta name="theme-color" content="#ffc600" />
 
+  {/* Security policy. GitHub Pages cannot send custom response headers, so the
+       CSP and referrer policy are delivered as meta tags. Everything is served
+       from this site except Google Fonts. Inline scripts/styles are still allowed
+       because the pages use them; frame-ancestors, HSTS and nosniff can only be
+       set as real headers (at the CDN) — see SECURITY-AUDIT.md. */}
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+
   <!-- Open Graph -->
   <meta property="og:title"       content={title} />
   <meta property="og:description" content={description} />

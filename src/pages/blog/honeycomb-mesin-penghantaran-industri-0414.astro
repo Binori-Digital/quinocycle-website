@@ -1,4 +1,5 @@
 ---
+import { jsonLd } from '../../lib/jsonld';
 import Layout from '../../layouts/Layout.astro';
 const post = { title: 'Honeycomb untuk Penghantaran Mesin & Peralatan Industri Malaysia — Perlindungan Premium', description: 'Melindungi mesin industri berharga semasa pengangkutan. Panel honeycomb memberikan perlindungan 3–5× lebih baik daripada kadbod standard dengan berat yang lebih ringan.', date: '2026-04-14', readTime: '7 min', category: 'Kadbod Honeycomb', author: 'Quinocycle Team', slug: 'honeycomb-mesin-penghantaran-industri-0414' };
 const WA_LINK = 'https://wa.me/60168916381?text=Hai%20Quinocycle!%20Kami%20perlukan%20honeycomb%20untuk%20penghantaran%20mesin%20industri.%20Boleh%20sediakan%20spesifikasi%20dan%20harga?';
@@ -7,9 +8,9 @@ const faqSchema = { "@context":"https://schema.org","@type":"FAQPage","mainEntit
 const localBusinessSchema = { "@context":"https://schema.org","@type":"Store", name:"Quinocycle Sdn. Bhd.", url:"https://www.quinocycle.com.my", telephone:"+60168916381", address:{"@type":"PostalAddress","streetAddress":"No.13, Jalan Taming P/1, Taming Jaya","addressLocality":"Balakong","addressRegion":"Selangor","postalCode":"43300","addressCountry":"MY"}, geo:{"@type":"GeoCoordinates","latitude":3.0579,"longitude":101.7468}, openingHoursSpecification:[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"17:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"13:00"}], priceRange:"RM 4.00 – RM 12.00 setiap panel", areaServed:"Semenanjung Malaysia" };
 ---
 <Layout title={post.title} description={post.description}>
-  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
-  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
-  <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
+  <script type="application/ld+json" set:html={jsonLd(articleSchema)} />
+  <script type="application/ld+json" set:html={jsonLd(faqSchema)} />
+  <script type="application/ld+json" set:html={jsonLd(localBusinessSchema)} />
   <article class="max-w-4xl mx-auto px-6 md:px-8 pt-16 pb-24">
     <header class="mb-8">
       <div class="flex items-center gap-3 mb-4">

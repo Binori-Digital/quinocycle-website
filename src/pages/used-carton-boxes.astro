@@ -1,4 +1,5 @@
 ---
+import { jsonLd } from '../lib/jsonld';
 import Layout from '../layouts/Layout.astro';
 
 const WA_NUMBER = '60168916381';
@@ -232,7 +233,7 @@ const products = usedBoxes.map(b => ({
     </div>
   </aside>
 
-  <script type="application/ld+json" set:html={JSON.stringify({
+  <script type="application/ld+json" set:html={jsonLd({
     "@context": "https://schema.org",
     "@type": "ItemList",
     "name": "Used Carton Boxes Malaysia (Kotak Terpakai)",
@@ -261,6 +262,9 @@ const products = usedBoxes.map(b => ({
 </Layout>
 
 <script define:vars={{ WA_NUMBER }}>
+  // Escape text before it is placed in an HTML string (cart rows use innerHTML).
+  const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
   // ---- FILTER ----
   const filterBtns = document.querySelectorAll('.filter-btn');
   const cards      = document.querySelectorAll('.prod-card');
@@ -361,12 +365,12 @@ const products = usedBoxes.map(b => ({
       el.className = 'flex items-start justify-between gap-4 py-4 border-b border-outline-variant/20';
       el.innerHTML = `
         <div class="flex-1">
-          <p class="font-headline font-bold text-sm text-on-surface">${item.name}</p>
+          <p class="font-headline font-bold text-sm text-on-surface">${esc(item.name)}</p>
           <p class="font-body text-xs text-secondary mt-0.5">${item.qty} boxes × RM ${item.price.toFixed(2)}</p>
         </div>
         <div class="flex items-center gap-3">
           <span class="font-headline font-bold text-sm text-on-surface">RM ${(item.qty * item.price).toFixed(2)}</span>
-          <button class="remove-item w-7 h-7 rounded-full bg-surface-container-low flex items-center justify-center hover:bg-red-100 hover:text-red-600 transition-colors" data-id="${id}" aria-label="Remove">
+          <button class="remove-item w-7 h-7 rounded-full bg-surface-container-low flex items-center justify-center hover:bg-red-100 hover:text-red-600 transition-colors" data-id="${esc(id)}" aria-label="Remove">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
         </div>
@@ -420,6 +424,6 @@ const products = usedBoxes.map(b => ({
     msg += `\nEstimated Total: RM ${total.toFixed(2)}`;
     msg += '\n\nPlease confirm availability and delivery. Thank you!';
 
-    window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+    window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
   });
 </script>

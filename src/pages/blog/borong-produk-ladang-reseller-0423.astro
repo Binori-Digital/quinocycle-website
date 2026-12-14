@@ -1,8 +1,9 @@
 ---
+import { jsonLd } from '../../lib/jsonld';
 import Layout from '../../layouts/Layout.astro';
 const post = { title: 'Borong Kotak untuk Penjual Produk Ladang & Dropship: Jadi Pembekal Semula Pembungkusan', description: 'Peluang dropship dan reseller: borong kotak kardus untuk penjual produk ladang (sayur, telur, madu, herba) di Malaysia. Margin tinggi, stok pantas dari Balakong.', date: '2026-04-23', readTime: '7 min', category: 'Borong & Pembekal Semula', author: 'Quinocycle Team', slug: 'borong-produk-ladang-reseller-0423' };
 const WA_LINK = 'https://wa.me/60168916381?text=Hi%20Quinocycle!%20Saya%20minat%20nak%20jadi%20reseller%2Fdropship%20kotak%20untuk%20penjual%20produk%20ladang.';
-const articleSchema = { "@context":"https://schema.org","@type":"Article","headline":post.title,"description":post.description,"datePublished":post.date,"author":{"@type":"Organization","name":"Quinocycle Sdn. Bhd."},"publisher":{"@type":"Organization","name":"Quinocycle Sdn. Bhd.","logo":{"@type":"ImageObject","url":"https://quinocycle.com.my/logo.png"}},"inLanguage":"ms-MY" };
+const articleSchema = { "@context":"https://schema.org","@type":"Article","headline":post.title,"description":post.description,"datePublished":post.date,"author":{"@type":"Organization","name":"Quinocycle Sdn. Bhd."},"publisher":{"@type":"Organization","name":"Quinocycle Sdn. Bhd.","logo":{"@type":"ImageObject","url":"https://www.quinocycle.com.my/logo.png"}},"inLanguage":"ms-MY" };
 const faqSchema = { "@context":"https://schema.org","@type":"FAQPage","mainEntity":[
   {"@type":"Question","name":"Berapa modal permulaan untuk jadi reseller kotak produk ladang?","acceptedAnswer":{"@type":"Answer","text":"Modal permulaan boleh rendah — RM1,500-3,000 sudah cukup untuk dapat stok asas (kotak telur, kotak sayur, kotak buah) dengan harga borong. Dropship pula tiada modal stok, anda hanya komisen untuk setiap pesanan."}},
   {"@type":"Question","name":"Apa jenis kotak paling laku untuk penjual ladang?","acceptedAnswer":{"@type":"Answer","text":"Paling laku: kotak telur (30/60 biji), kotak sayur dengan ventilasi, kotak buah tropika (betik, durian, manggis), kotak madu (30-60 botol), dan kotak herba/teh. Flute B dengan moisture coating sesuai kondisi iklim Malaysia."}},
@@ -10,12 +11,12 @@ const faqSchema = { "@context":"https://schema.org","@type":"FAQPage","mainEntit
   {"@type":"Question","name":"Bolehkah guna logo sendiri untuk jual kotak?","acceptedAnswer":{"@type":"Answer","text":"Ya. Anda boleh pesan kotak tanpa logo Quinocycle (plain/unbranded) atau letak logo jenama anda sendiri. Kami tak halang reseller untuk bangunkan brand mereka."}},
   {"@type":"Question","name":"Bagaimana proses dropship dengan Quinocycle?","acceptedAnswer":{"@type":"Answer","text":"Anda ambil order, hantar detail pelanggan ke kami, kami pack dan hantar terus ke pembeli akhir (white-label). Anda cuma bayar harga borong + shipping, dan komisen adalah margin antara harga anda vs harga kami."}}
 ] };
-const localBusinessSchema = { "@context":"https://schema.org","@type":"Store","name":"Quinocycle Sdn. Bhd.","image":"https://quinocycle.com.my/logo.png","telephone":"+60168916381","email":"sales@quinocycle.com.my","address":{"@type":"PostalAddress","streetAddress":"No.13, Jalan Taming P/1, Taming Jaya","addressLocality":"Balakong","addressRegion":"Selangor","postalCode":"43300","addressCountry":"MY"},"geo":{"@type":"GeoCoordinates","latitude":3.0579,"longitude":101.7468},"url":"https://quinocycle.com.my","priceRange":"$$" };
+const localBusinessSchema = { "@context":"https://schema.org","@type":"Store","name":"Quinocycle Sdn. Bhd.","image":"https://www.quinocycle.com.my/logo.png","telephone":"+60168916381","email":"sales@quinocycle.com.my","address":{"@type":"PostalAddress","streetAddress":"No.13, Jalan Taming P/1, Taming Jaya","addressLocality":"Balakong","addressRegion":"Selangor","postalCode":"43300","addressCountry":"MY"},"geo":{"@type":"GeoCoordinates","latitude":3.0579,"longitude":101.7468},"url":"https://www.quinocycle.com.my","priceRange":"$$" };
 ---
 <Layout title={post.title} description={post.description}>
-  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
-  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
-  <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
+  <script type="application/ld+json" set:html={jsonLd(articleSchema)} />
+  <script type="application/ld+json" set:html={jsonLd(faqSchema)} />
+  <script type="application/ld+json" set:html={jsonLd(localBusinessSchema)} />
   <article class="max-w-4xl mx-auto px-6 md:px-8 pt-16 pb-24">
     <header class="mb-12">
       <div class="flex items-center gap-3 text-sm text-on-surface-variant mb-4">

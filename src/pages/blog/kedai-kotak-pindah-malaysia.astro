@@ -1,4 +1,5 @@
 ---
+import { jsonLd } from '../../lib/jsonld';
 import Layout from '../../layouts/Layout.astro';
 
 const post = {
@@ -204,9 +205,9 @@ const faqSchema = {
   description={post.description}
 >
 
-  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
-  <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
-  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <script type="application/ld+json" set:html={jsonLd(articleSchema)} />
+  <script type="application/ld+json" set:html={jsonLd(localBusinessSchema)} />
+  <script type="application/ld+json" set:html={jsonLd(faqSchema)} />
 
   <!-- Article Hero -->
   <section class="article-hero">

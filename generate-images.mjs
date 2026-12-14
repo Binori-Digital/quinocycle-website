@@ -192,23 +192,32 @@ async function generateImage({ filename, prompt, aspectRatio }) {
   }
 }
 
+// Only write real PNG/JPEG bytes into public/ — whatever lands there is published.
+function assertImage(buf, ext) {
+  const isPng = buf.length > 8 && buf.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]));
+  const isJpg = buf.length > 3 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff;
+  if ((ext === 'png' && !isPng) || (ext === 'jpg' && !isJpg)) throw new Error(`Response is not a valid ${ext.toUpperCase()} image`);
+}
+
 async function generateViaGemini({ outPath, prompt, aspectRatio }) {
   const model = 'gemini-2.5-flash-image';
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_KEY}`;
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
   const { w, h } = DIMS[aspectRatio] || DIMS['4:3'];
   const body = {
     contents: [{ parts: [{ text: `${prompt}. Output at ${w}x${h} pixels.` }] }],
     generationConfig: { responseModalities: ['IMAGE'] },
   };
-  const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-  if (!res.ok) { const t = await res.text(); throw new Error(`HTTP ${res.status}: ${t}`); }
+  const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': GEMINI_KEY }, body: JSON.stringify(body) });
+  if (!res.ok) { const t = await res.text(); throw new Error(`HTTP ${res.status}: ${t.slice(0, 300)}`); }
   const data = await res.json();
   const parts = data?.candidates?.[0]?.content?.parts ?? [];
   const imgPart = parts.find(p => p.inlineData?.mimeType?.startsWith('image/'));
   if (!imgPart) throw new Error(`No image in response`);
   const ext = imgPart.inlineData.mimeType === 'image/png' ? 'png' : 'jpg';
   const actualPath = outPath.replace(/\.\w+$/, `.${ext}`);
-  fs.writeFileSync(actualPath, Buffer.from(imgPart.inlineData.data, 'base64'));
+  const imgBuf = Buffer.from(imgPart.inlineData.data, 'base64');
+  assertImage(imgBuf, ext);
+  fs.writeFileSync(actualPath, imgBuf);
   console.log(`  ✓ Saved (Gemini): ${path.basename(actualPath)}`);
   return true;
 }
@@ -223,10 +232,12 @@ async function generateViaPollinations({ outPath, filename, prompt, aspectRatio 
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
   const contentType = res.headers.get('content-type') || '';
+  if (!/^image\/(png|jpeg)\b/.test(contentType)) throw new Error(`Unexpected content-type: ${contentType || 'none'}`);
   const ext = contentType.includes('png') ? 'png' : 'jpg';
   const actualPath = outPath.replace(/\.\w+$/, `.${ext}`);
 
   const buf = Buffer.from(await res.arrayBuffer());
+  assertImage(buf, ext);
   fs.writeFileSync(actualPath, buf);
   console.log(`  ✓ Saved (Pollinations): ${path.basename(actualPath)}`);
   return true;

@@ -1,4 +1,5 @@
 ---
+import { jsonLd } from '../../lib/jsonld';
 import Layout from '../../layouts/Layout.astro';
 const post = { title: 'Corrugated Cardboard Sheets for Pet Bedding & Animal Housing — DIY Pet Enclosures', description: 'Build affordable pet bedding pads and animal housing with corrugated cardboard. Safe, cushioning surfaces for rabbits, guinea pigs, cats, and small livestock in Malaysia.', date: '2026-04-17', readTime: '7 min', category: 'Corrugated Cardboard Sheets', author: 'Quinocycle Team', slug: 'corrugated-cardboard-pet-bedding-protection-0417' };
 const WA_LINK = 'https://wa.me/60168916381?text=Hi%20Quinocycle!%20I%20need%20corrugated%20cardboard%20for%20pet%20bedding%20and%20animal%20housing.';
@@ -7,9 +8,9 @@ const faqSchema = { "@context":"https://schema.org","@type":"FAQPage","mainEntit
 const localBusinessSchema = { "@context":"https://schema.org","@type":"Store", name:"Quinocycle Sdn. Bhd.", url:"https://www.quinocycle.com.my", telephone:"+60168916381", address:{streetAddress:"No.13, Jalan Taming P/1, Taming Jaya", addressLocality:"Balakong", addressRegion:"Selangor", postalCode:"43300", addressCountry:"MY"}, geo:{latitude:3.0579,longitude:101.7468}, openingHoursSpecification:[{dayOfWeek:["Monday","Tuesday","Wednesday","Thursday","Friday"],opens:"09:00",closes:"17:00"},{dayOfWeek:"Saturday",opens:"09:00",closes:"13:00"}], priceRange:"RM 1.10 – RM 38.00 per box", areaServed:"Peninsular Malaysia" };
 ---
 <Layout title={post.title} description={post.description}>
-  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
-  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
-  <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
+  <script type="application/ld+json" set:html={jsonLd(articleSchema)} />
+  <script type="application/ld+json" set:html={jsonLd(faqSchema)} />
+  <script type="application/ld+json" set:html={jsonLd(localBusinessSchema)} />
   <article class="max-w-4xl mx-auto px-6 md:px-8 pt-16 pb-24">
     <header class="mb-8">
       <div class="flex items-center gap-3 mb-4">

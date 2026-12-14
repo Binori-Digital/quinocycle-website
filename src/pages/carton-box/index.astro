@@ -1,4 +1,5 @@
 ---
+import { jsonLd } from '../../lib/jsonld';
 import Layout from '../../layouts/Layout.astro';
 import { newBoxes, usedBoxes, SHOP_URL } from '../../data/catalog';
 
@@ -108,9 +109,9 @@ const priceHighlights = [
   title="Carton Box Supplier Near You — Wholesale from RM1.10, 22 KL & Selangor Areas | Quinocycle"
   description="Looking for carton boxes in Ampang, Cheras, Kajang, PJ, Sunway, Shah Alam or anywhere in the Klang Valley? Quinocycle's Balakong warehouse delivers new & used carton boxes from RM1.10/box — same/next-day to 22 areas. WhatsApp 016-891 6381."
 >
-  <script type="application/ld+json" set:html={JSON.stringify(storeSchema)} />
-  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
-  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  <script type="application/ld+json" set:html={jsonLd(storeSchema)} />
+  <script type="application/ld+json" set:html={jsonLd(faqSchema)} />
+  <script type="application/ld+json" set:html={jsonLd(breadcrumbSchema)} />
 
   <!-- Hero -->
   <section class="pt-16 pb-12 px-6 md:px-8 max-w-7xl mx-auto">

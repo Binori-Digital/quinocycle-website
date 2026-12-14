@@ -1,4 +1,5 @@
 ---
+import { jsonLd } from '../lib/jsonld';
 import Layout from '../layouts/Layout.astro';
 
 // Hero heading animation config
@@ -558,17 +559,17 @@ const blogPosts = [
         ].map(item => (
           <details class="group py-5">
             <summary class="flex items-center justify-between cursor-pointer list-none font-headline font-bold text-lg text-on-surface">
-              <span set:html={item.q}></span>
+              <span>{item.q}</span>
               <span class="material-symbols-outlined text-primary transition-transform group-open:rotate-45" style="font-size:24px;">add</span>
             </summary>
-            <p class="font-body text-secondary leading-relaxed mt-3" set:html={item.a}></p>
+            <p class="font-body text-secondary leading-relaxed mt-3">{item.a}</p>
           </details>
         ))}
       </div>
     </div>
   </section>
 
-  <script type="application/ld+json" set:html={JSON.stringify({
+  <script type="application/ld+json" set:html={jsonLd({
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [

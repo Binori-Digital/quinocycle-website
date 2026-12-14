@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
-import { isLive } from '../../content/config';
+import { isLive } from '../../content.config';
 
 const staticPosts = [
   // ── 2026-08-20 batch (multilingual guides: ZH / KO / JA) ──────────────────
@@ -560,7 +560,7 @@ const staticPosts = [
 // Scheduled posts (src/content/posts/) — drip-published: a post only appears
 // once its date arrives (MYT). The nightly workflow rebuild flips them live.
 const scheduledPosts = (await getCollection('posts', ({ data }) => isLive(data.date))).map((p) => ({
-  slug: p.slug,
+  slug: p.id,
   category: p.data.category,
   img: p.data.img,
   title: p.data.title,
