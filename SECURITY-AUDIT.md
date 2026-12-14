@@ -17,12 +17,12 @@ third-party scripts. The real weaknesses were an end-of-life framework with
 known advisories, a deploy pipeline with more privilege than it needs, and
 missing defence-in-depth (no CSP, unescaped structured data).
 
-| Severity | Found | Fixed in this PR | Needs owner action |
-|---|---|---|---|
-| High | 1 | 1 | 0 |
-| Medium | 6 | 4 | 2 |
-| Low | 12 | 9 | 3 |
-| Info | 8 | 2 | 6 |
+| Severity | Found | Fixed in this PR | Accepted (with reason) | Needs owner action |
+|---|---|---|---|---|
+| High | 1 | 1 | 0 | 0 |
+| Medium | 7 | 5 | 0 | 2 |
+| Low | 17 | 14 | 2 | 1 |
+| Info | 9 | 1 | 2 | 6 |
 
 Not in scope: the OpenCart shop (shop.quinocycle.com), the ERP platform, DNS
 and email records, and GitHub/Cloudflare account settings (not reachable from
